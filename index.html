@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Menopause Wellness Assessment | OxyZen</title>
+    <meta name="description" content="Discover your personalized menopause wellness plan. Take our 2-minute assessment and get actionable strategies tailored to your symptoms.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e4df 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #5d7a6e 0%, #7e9c8f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 8px 24px rgba(93, 122, 110, 0.2);
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(93, 122, 110, 0.3);
+        }
+
+        .app-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .app-subtitle {
+            font-size: 1.1em;
+            color: #4a5568;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(93, 122, 110, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7e9c8f 0%, #5d7a6e 100%);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .welcome-content {
+            text-align: center;
+        }
+
+        .welcome-emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .welcome-text {
+            font-size: 1.15em;
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            text-align: left;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border-left: 4px solid #7e9c8f;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 0.1s; }
+        .feature-item:nth-child(2) { animation-delay: 0.2s; }
+        .feature-item:nth-child(3) { animation-delay: 0.3s; }
+        .feature-item:nth-child(4) { animation-delay: 0.4s; }
+        .feature-item:last-child { margin-bottom: 0; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .feature-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            color: #2d3748;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .question-category {
+            font-size: 0.9em;
+            color: #7e9c8f;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2em;
+            color: #2d3748;
+            margin-bottom: 40px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-button {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 20px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.05em;
+            color: #2d3748;
+            font-family: 'Raleway', sans-serif;
+            display: block;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(126, 156, 143, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option-button:hover {
+            border-color: #7e9c8f;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(126, 156, 143, 0.15);
+        }
+
+        .option-button:hover::before {
+            left: 100%;
+        }
+
+        .email-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2d3748;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-family: 'Raleway', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #7e9c8f;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(126, 156, 143, 0.1);
+        }
+
+        .privacy-note {
+            font-size: 0.9em;
+            color: #718096;
+            font-style: italic;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #7e9c8f 0%, #5d7a6e 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.15em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: 'Raleway', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(93, 122, 110, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(93, 122, 110, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .results-container {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .results-level {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #7e9c8f 0%, #5d7a6e 100%);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(93, 122, 110, 0.3);
+        }
+
+        .results-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2em;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .results-description {
+            font-size: 1.1em;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .concern-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+            border-left: 4px solid #e57373;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .concern-category {
+            font-weight: 600;
+            color: #c62828;
+            margin-bottom: 5px;
+        }
+
+        .concern-text {
+            color: #4a5568;
+        }
+
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendation-item {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7e9c8f;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .recommendation-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .recommendation-text {
+            color: #2d3748;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #5d7a6e 0%, #7e9c8f 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(93, 122, 110, 0.3);
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .cta-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .cta-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .cta-feature {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .cta-feature-icon {
+            font-size: 1.5em;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .cta-feature-text {
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .btn-white {
+            background: white;
+            color: #5d7a6e;
+            font-weight: 600;
+        }
+
+        .btn-white:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #2d3748;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .back-button {
+            background: none;
+            border: 2px solid #e2e8f0;
+            color: #4a5568;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            border-color: #7e9c8f;
+            color: #7e9c8f;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #718096;
+            font-size: 0.9em;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 30px 25px;
+            }
+
+            .app-title {
+                font-size: 2em;
+            }
+
+            .welcome-title {
+                font-size: 2em;
+            }
+
+            .question-text {
+                font-size: 1.6em;
+            }
+
+            .cta-features {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn, .btn-white {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">OxyZen</div>
+            <h1 class="app-title">Your Menopause Wellness Assessment</h1>
+            <p class="app-subtitle">Discover your personalised path to feeling like yourself again</p>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <!-- Welcome Screen -->
+            <div class="screen active" id="welcomeScreen">
+                <div class="welcome-content">
+                    <span class="welcome-emoji">🌿</span>
+                    <h2 class="welcome-title">Welcome to Your Wellness Assessment</h2>
+                    <p class="welcome-text">
+                        Thank you for joining our community! This quick assessment helps you understand 
+                        which body systems need attention most—and gives you personalised strategies to start feeling 
+                        better fast.
+                    </p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <span class="feature-icon">⏱️</span>
+                            <span class="feature-text"><strong>Takes 2 minutes</strong> — 8 quick questions about your symptoms</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span class="feature-text"><strong>Instant personalised results</strong> — tailored to your body systems</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💡</span>
+                            <span class="feature-text"><strong>Actionable strategies</strong> — know exactly what to focus on first</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎁</span>
+                            <span class="feature-text"><strong>Your complete wellness roadmap</strong> — plus special toolkit discount</span>
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="startAssessment()">
+                        Start Your Assessment →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Screens (will be generated dynamically) -->
+            <div class="screen" id="questionScreen"></div>
+
+
+
+            <!-- Results Screen -->
+            <div class="screen" id="resultsScreen"></div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 OxyZen | Evidence-based menopause wellness</p>
+        </div>
+    </div>
+
+    <script>
+        // Questions data
+        const questions = [
+            {
+                id: 'energy',
+                category: 'Physical Vitality',
+                question: 'How would you describe your energy levels?',
+                options: [
+                    { value: 'exhausted', label: 'Exhausted most days', severity: 3 },
+                    { value: 'tired', label: 'Tired, especially afternoons', severity: 2 },
+                    { value: 'fluctuating', label: 'Up and down', severity: 2 },
+                    { value: 'good', label: 'Generally good', severity: 0 }
+                ]
+            },
+            {
+                id: 'sleep',
+                category: 'Sleep Quality',
+                question: 'How is your sleep?',
+                options: [
+                    { value: 'terrible', label: 'Wake multiple times, rarely rested', severity: 3 },
+                    { value: 'poor', label: 'Difficulty falling or staying asleep', severity: 2 },
+                    { value: 'okay', label: 'Sometimes disrupted', severity: 1 },
+                    { value: 'good', label: 'Sleep well most nights', severity: 0 }
+                ]
+            },
+            {
+                id: 'mood',
+                category: 'Emotional Wellbeing',
+                question: 'How stable is your mood?',
+                options: [
+                    { value: 'volatile', label: 'Emotional rollercoaster daily', severity: 3 },
+                    { value: 'irritable', label: 'More irritable than usual', severity: 2 },
+                    { value: 'anxious', label: 'Anxious or low at times', severity: 2 },
+                    { value: 'stable', label: 'Generally stable', severity: 0 }
+                ]
+            },
+            {
+                id: 'brain',
+                category: 'Cognitive Function',
+                question: 'How is your memory and focus?',
+                options: [
+                    { value: 'foggy', label: 'Significant brain fog, forgetful', severity: 3 },
+                    { value: 'distracted', label: 'Easily distracted, less sharp', severity: 2 },
+                    { value: 'occasional', label: 'Occasional lapses', severity: 1 },
+                    { value: 'sharp', label: 'Clear and focused', severity: 0 }
+                ]
+            },
+            {
+                id: 'hotflushes',
+                category: 'Temperature Regulation',
+                question: 'How often do you experience hot flushes or night sweats?',
+                options: [
+                    { value: 'constant', label: 'Multiple times daily, very disruptive', severity: 3 },
+                    { value: 'frequent', label: 'Daily but manageable', severity: 2 },
+                    { value: 'occasional', label: 'Few times a week', severity: 1 },
+                    { value: 'rare', label: 'Rarely or never', severity: 0 }
+                ]
+            },
+            {
+                id: 'weight',
+                category: 'Metabolic Health',
+                question: 'What\'s happening with your weight?',
+                options: [
+                    { value: 'gaining', label: 'Gaining despite no diet changes', severity: 2 },
+                    { value: 'stubborn', label: 'Can\'t lose weight like before', severity: 2 },
+                    { value: 'fluctuating', label: 'Up and down', severity: 1 },
+                    { value: 'stable', label: 'Stable and manageable', severity: 0 }
+                ]
+            },
+            {
+                id: 'joints',
+                category: 'Physical Comfort',
+                question: 'How do your joints and muscles feel?',
+                options: [
+                    { value: 'painful', label: 'Frequent aches and stiffness', severity: 2 },
+                    { value: 'uncomfortable', label: 'Occasional discomfort', severity: 1 },
+                    { value: 'fine', label: 'No significant issues', severity: 0 }
+                ]
+            },
+            {
+                id: 'stress',
+                category: 'Stress Management',
+                question: 'How do you handle stress?',
+                options: [
+                    { value: 'overwhelmed', label: 'Feel overwhelmed regularly', severity: 3 },
+                    { value: 'struggling', label: 'Harder to cope than before', severity: 2 },
+                    { value: 'managing', label: 'Managing but takes effort', severity: 1 },
+                    { value: 'good', label: 'Handle stress well', severity: 0 }
+                ]
+            }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let answers = {};
+
+        // Start assessment
+        function startAssessment() {
+            document.getElementById('welcomeScreen').classList.remove('active');
+            document.getElementById('progressContainer').classList.add('active');
+            currentQuestion = 0;
+            showQuestion(currentQuestion);
+        }
+
+        // Show question
+        function showQuestion(index) {
+            const question = questions[index];
+            const questionScreen = document.getElementById('questionScreen');
+            
+            let optionsHTML = '';
+            question.options.forEach(option => {
+                optionsHTML += `
+                    <button class="option-button" onclick="selectAnswer('${question.id}', '${option.value}', ${option.severity})">
+                        ${option.label}
+                    </button>
+                `;
+            });
+
+            questionScreen.innerHTML = `
+                <div class="question-category">${question.category}</div>
+                <h2 class="question-text">${question.question}</h2>
+                <div class="options-grid">
+                    ${optionsHTML}
+                </div>
+                ${index > 0 ? '<div style="margin-top: 30px; text-align: center;"><button class="back-button" onclick="previousQuestion()">← Back</button></div>' : ''}
+            `;
+
+            questionScreen.classList.add('active');
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Select answer
+        function selectAnswer(questionId, value, severity) {
+            answers[questionId] = { value, severity };
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                document.getElementById('questionScreen').classList.remove('active');
+                setTimeout(() => showQuestion(currentQuestion), 100);
+            } else {
+                // Show results immediately
+                document.getElementById('questionScreen').classList.remove('active');
+                showResults();
+            }
+        }
+
+        // Previous question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                document.getElementById('questionScreen').classList.remove('active');
+                setTimeout(() => showQuestion(currentQuestion), 100);
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Calculate results
+        function calculateResults() {
+            let totalScore = 0;
+            let topConcerns = [];
+
+            Object.entries(answers).forEach(([questionId, answer]) => {
+                totalScore += answer.severity;
+                
+                const question = questions.find(q => q.id === questionId);
+                if (answer.severity >= 2) {
+                    topConcerns.push({
+                        category: question.category,
+                        severity: answer.severity
+                    });
+                }
+            });
+
+            topConcerns.sort((a, b) => b.severity - a.severity);
+
+            return { totalScore, topConcerns: topConcerns.slice(0, 3) };
+        }
+
+        // Get recommendations based on specific symptoms
+        function getRecommendations(results) {
+            const { totalScore, topConcerns } = results;
+            
+            let level = '';
+            let description = '';
+            let generalRecommendations = [];
+            let specificStrategies = {};
+
+            // Determine severity level
+            if (totalScore <= 5) {
+                level = 'Early Changes';
+                description = 'You\'re experiencing some changes. This is the perfect time to establish foundations that will support you through this transition.';
+                generalRecommendations = [
+                    'Aim for 25-30g protein at each meal to preserve muscle mass and stabilise blood sugar',
+                    'Establish a consistent sleep schedule - go to bed and wake at the same time daily',
+                    'Begin tracking your menstrual cycle (if still present) alongside symptoms to identify patterns',
+                    'Focus on stress reduction through daily practices like deep breathing or gentle movement'
+                ];
+            } else if (totalScore <= 12) {
+                level = 'Active Symptoms';
+                description = 'Your symptoms are impacting daily life. The good news is that targeted strategies can make a significant difference within weeks.';
+                generalRecommendations = [
+                    'Prioritise protein at every meal (25-30g) - this stabilises energy, reduces cravings, and protects your metabolism',
+                    'Implement a 60-minute wind-down routine before bed: dim lights, no screens, cool room (16-18°C)',
+                    'Track your symptoms daily for at least 14 days to identify triggers (certain foods, stress, lack of sleep)',
+                    'Add strength training 2-3 times per week - this is crucial for bone density, metabolism, and mood'
+                ];
+            } else {
+                level = 'Multiple Systems Affected';
+                description = 'You\'re experiencing symptoms across multiple body systems. This requires a comprehensive approach addressing root causes, not just individual symptoms.';
+                generalRecommendations = [
+                    'Focus on blood sugar regulation: protein with every meal, reduce processed carbs, eat within 12-hour window',
+                    'Prioritise sleep above everything - it\'s when your body repairs. Consider magnesium glycinate (400mg) before bed',
+                    'Comprehensive symptom tracking to identify which changes make the biggest impact for YOU',
+                    'Address stress and cortisol regulation daily - elevated cortisol worsens every menopause symptom'
+                ];
+            }
+
+            // Get specific strategies for their top concerns
+            specificStrategies = getSpecificStrategies(topConcerns);
+
+            return { level, description, generalRecommendations, specificStrategies };
+        }
+
+        // Specific strategies for each body system
+        function getSpecificStrategies(topConcerns) {
+            const strategies = {
+                'Physical Vitality': {
+                    title: 'Boosting Your Energy',
+                    strategies: [
+                        '<strong>Protein Power:</strong> Start every day with 25-30g protein within an hour of waking. This stabilises cortisol and blood sugar - the foundation of steady energy.',
+                        '<strong>Blood Sugar Balance:</strong> Eat every 3-4 hours and always pair carbs with protein/fat. Blood sugar crashes are often mistaken for fatigue.',
+                        '<strong>Mitochondria Support:</strong> CoQ10 (100-200mg), B-complex vitamins, and regular movement support cellular energy production.',
+                        '<strong>Iron Check:</strong> Heavy periods can deplete iron. Consider testing ferritin levels - optimal is 70-90 ng/mL, not just "within range".'
+                    ]
+                },
+                'Sleep Quality': {
+                    title: 'Improving Your Sleep',
+                    strategies: [
+                        '<strong>Temperature Management:</strong> Keep bedroom 16-18°C. Use breathable bedding. Layer blankets you can remove rather than a duvet.',
+                        '<strong>Evening Routine:</strong> 60 minutes before bed: dim all lights, no screens, practice 4-7-8 breathing (inhale 4, hold 7, exhale 8).',
+                        '<strong>Magnesium Glycinate:</strong> 400mg before bed supports GABA production and muscle relaxation. This is often the single most effective supplement for sleep.',
+                        '<strong>Cortisol Reset:</strong> Wake and sleep at the same time daily. Get morning sunlight within 30 minutes of waking to regulate your circadian rhythm.'
+                    ]
+                },
+                'Emotional Wellbeing': {
+                    title: 'Supporting Your Mood',
+                    strategies: [
+                        '<strong>Blood Sugar Matters:</strong> Mood swings often follow blood sugar crashes. Never skip breakfast, and eat protein with every meal.',
+                        '<strong>Omega-3 Fatty Acids:</strong> 2g daily (from fish oil or algae) supports brain health and reduces inflammation affecting mood.',
+                        '<strong>Movement Medicine:</strong> Daily movement - even a 20-minute walk - reduces anxiety and improves mood more effectively than many interventions.',
+                        '<strong>Connection:</strong> Isolation worsens mood symptoms. Schedule regular social connection, even when you don\'t feel like it.'
+                    ]
+                },
+                'Cognitive Function': {
+                    title: 'Clearing Brain Fog',
+                    strategies: [
+                        '<strong>Glucose to the Brain:</strong> Your brain needs steady glucose. Eat regular meals with protein and complex carbs. Brain fog often signals low blood sugar.',
+                        '<strong>Hydration:</strong> Even 2% dehydration impairs cognitive function. Aim for 2 litres water daily, more if you exercise or it\'s hot.',
+                        '<strong>Omega-3s:</strong> DHA (a type of omega-3) is crucial for brain function. 1000mg DHA daily from fish oil or algae.',
+                        '<strong>Sleep Priority:</strong> Brain fog is often cumulative sleep debt. Your brain consolidates memory during sleep - there\'s no shortcut.'
+                    ]
+                },
+                'Temperature Regulation': {
+                    title: 'Managing Hot Flushes',
+                    strategies: [
+                        '<strong>Identify Triggers:</strong> Common triggers include alcohol, caffeine, spicy foods, stress, and sugar. Track for 2 weeks to find YOUR triggers.',
+                        '<strong>Layer Clothing:</strong> Wear natural fabrics (cotton, linen, bamboo) in layers you can remove. Keep a small fan or cooling spray handy.',
+                        '<strong>Blood Sugar Connection:</strong> Hot flushes often worsen with blood sugar crashes. Eat regular protein-rich meals.',
+                        '<strong>Evening Protocol:</strong> Cool shower before bed, keep bedroom 16-18°C, use moisture-wicking bedding, place ice pack on pillow before sleep.'
+                    ]
+                },
+                'Metabolic Health': {
+                    title: 'Supporting Healthy Weight',
+                    strategies: [
+                        '<strong>Protein is Non-Negotiable:</strong> Aim for 1.2-1.6g per kg body weight daily. This preserves muscle mass which determines your metabolic rate.',
+                        '<strong>Strength Training:</strong> 2-3 times weekly. Muscle mass naturally declines after 40 - strength training is the only way to maintain it.',
+                        '<strong>Insulin Sensitivity:</strong> Reduce processed carbs, eat protein first at meals, consider time-restricted eating (12-hour eating window).',
+                        '<strong>NEAT Movement:</strong> Increase non-exercise activity - take stairs, walk while on phone, park further away. This burns more calories than formal exercise.'
+                    ]
+                },
+                'Physical Comfort': {
+                    title: 'Reducing Joint & Muscle Discomfort',
+                    strategies: [
+                        '<strong>Anti-Inflammatory Diet:</strong> Increase omega-3s (oily fish 3x week), reduce omega-6s (vegetable oils, processed foods). Add turmeric and ginger.',
+                        '<strong>Movement Paradox:</strong> Joint stiffness worsens with inactivity. Gentle daily movement (swimming, walking, yoga) lubricates joints.',
+                        '<strong>Collagen & Vitamin C:</strong> 10-15g collagen daily with vitamin C supports joint health. Add to morning coffee or smoothie.',
+                        '<strong>Magnesium:</strong> 400mg daily (glycinate or citrate) reduces muscle tension and supports over 300 enzymatic processes.'
+                    ]
+                },
+                'Stress Management': {
+                    title: 'Regulating Your Stress Response',
+                    strategies: [
+                        '<strong>Cortisol Rhythm:</strong> High cortisol worsens every menopause symptom. Establish consistent wake/sleep times, get morning sunlight, avoid caffeine after noon.',
+                        '<strong>Breathwork:</strong> 4-7-8 breathing (inhale 4 counts, hold 7, exhale 8) activates your parasympathetic nervous system. Practice 3x daily.',
+                        '<strong>Adaptogenic Herbs:</strong> Ashwagandha (300-500mg) or rhodiola can help regulate cortisol. Start one at a time to assess effects.',
+                        '<strong>Boundaries:</strong> Perimenopause amplifies stress sensitivity. Practice saying no, delegate where possible, prioritise rest without guilt.'
+                    ]
+                }
+            };
+
+            let relevantStrategies = [];
+            topConcerns.forEach(concern => {
+                if (strategies[concern.category]) {
+                    relevantStrategies.push(strategies[concern.category]);
+                }
+            });
+
+            return relevantStrategies;
+        }
+
+        // Show results
+        function showResults() {
+            const results = calculateResults();
+            const recommendations = getRecommendations(results);
+            const resultsScreen = document.getElementById('resultsScreen');
+
+            let concernsHTML = '';
+            if (results.topConcerns.length > 0) {
+                concernsHTML = `
+                    <div class="section">
+                        <h3 class="section-title">Your Top Priority Areas</h3>
+                        ${results.topConcerns.map(concern => `
+                            <div class="concern-card">
+                                <div class="concern-category">${concern.category}</div>
+                                <div class="concern-text">This body system needs focused attention</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            let generalRecsHTML = recommendations.generalRecommendations.map(rec => `
+                <li class="recommendation-item">
+                    <span class="recommendation-icon">✓</span>
+                    <span class="recommendation-text">${rec}</span>
+                </li>
+            `).join('');
+
+            let specificStrategiesHTML = '';
+            if (recommendations.specificStrategies.length > 0) {
+                specificStrategiesHTML = recommendations.specificStrategies.map(strategy => `
+                    <div class="section">
+                        <h3 class="section-title">${strategy.title}</h3>
+                        <ul class="recommendation-list">
+                            ${strategy.strategies.map(s => `
+                                <li class="recommendation-item">
+                                    <span class="recommendation-icon">💡</span>
+                                    <span class="recommendation-text">${s}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+            }
+
+            resultsScreen.innerHTML = `
+                <div class="results-container">
+                    <div class="results-header">
+                        <div class="results-level">${recommendations.level}</div>
+                        <h2 class="results-title">Your Personalised Wellness Plan</h2>
+                        <p class="results-description">${recommendations.description}</p>
+                    </div>
+
+                    ${concernsHTML}
+
+                    <div class="section">
+                        <h3 class="section-title">Foundation Strategies for Everyone</h3>
+                        <ul class="recommendation-list">
+                            ${generalRecsHTML}
+                        </ul>
+                    </div>
+
+                    ${specificStrategiesHTML}
+
+                    <div class="cta-box">
+                        <h3 class="cta-title">Want More Comprehensive Support?</h3>
+                        <p class="cta-text">
+                            These strategies are just the beginning. For deeper guidance on implementing these changes,
+                            plus detailed protocols for all 14 body systems, explore our complete resources.
+                        </p>
+
+                        <div class="cta-features">
+                            <div class="cta-feature">
+                                <span class="cta-feature-icon">📚</span>
+                                <span class="cta-feature-text">Complete protocols for each body system</span>
+                            </div>
+                            <div class="cta-feature">
+                                <span class="cta-feature-icon">🍽️</span>
+                                <span class="cta-feature-text">Mediterranean meal plans & recipes</span>
+                            </div>
+                            <div class="cta-feature">
+                                <span class="cta-feature-icon">📊</span>
+                                <span class="cta-feature-text">Advanced symptom tracking tools</span>
+                            </div>
+                            <div class="cta-feature">
+                                <span class="cta-feature-icon">💡</span>
+                                <span class="cta-feature-text">Pattern analysis & personalized insights</span>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-white" onclick="window.open('YOUR_TOOLKIT_URL_HERE', '_blank')">
+                                Explore The Toolkit
+                            </button>
+                            <button class="btn btn-white" onclick="window.open('YOUR_GUIDE_URL_HERE', '_blank')">
+                                Get The Complete Guide
+                            </button>
+                        </div>
+
+                        <div class="discount-badge">
+                            Use code WELCOME10 for 10% off
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="back-button" onclick="resetAssessment()">
+                            Take Assessment Again
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            resultsScreen.classList.add('active');
+            document.getElementById('progressFill').style.width = '100%';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Reset assessment
+        function resetAssessment() {
+            currentQuestion = 0;
+            answers = {};
+            
+            document.getElementById('resultsScreen').classList.remove('active');
+            document.getElementById('progressContainer').classList.remove('active');
+            document.getElementById('welcomeScreen').classList.add('active');
+            document.getElementById('progressFill').style.width = '0%';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
